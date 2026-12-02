@@ -5,7 +5,7 @@
    saves them too; the buttons here save this card only and then act. *@
 <div class="card">
     <h2>Teams and Slack</h2>
-    <p class="muted" style="margin-top:0">Optional. Messages go out only: each has a link to the console, never a button that calls back into it. A message names the product, version and CVE. Asset names and addresses stay on the box unless you switch them on below. A message that fails is retried for about an hour, then reported in the banner and to the administrator alert address. <a href="https://github.com/ayrshirepixels/VulnVerdict/blob/main/docs/chat.md" target="_blank" rel="noopener noreferrer">How to set it up</a>.</p>
+    <p class="muted" style="margin-top:0">Optional. Messages go out only: each has a link to the console, never a button that calls back into it. A message names the product, version and CVE. Asset names and addresses stay on the box unless you switch them on below. A message that fails is retried for about an hour, then reported in the banner and to the administrator alert address. <a href="https://github.com/OpenSecame/VulnVerdict/blob/main/docs/chat.md" target="_blank" rel="noopener noreferrer">How to set it up</a>.</p>
     @if (_airGapped) { <div class="alert alert-warn">This console is in air-gap mode (fed by uploaded bundles, with no central service), so nothing is sent to Teams or Slack. The settings are kept and messages start once the console pulls its own feeds again.</div> }
     @if (_notice is not null) { <div class="alert alert-ok">@_notice</div> }
     @if (_error is not null) { <div class="alert alert-error">@_error</div> }

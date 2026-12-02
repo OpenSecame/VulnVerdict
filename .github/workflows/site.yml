@@ -1,7 +1,7 @@
 # Publishes the brand site (site/) to this repository's GitHub Pages.
 #
 # GitHub Pages is not available on a private repository under the Free plan, so while this repository is
-# private the site is published from the public ayrshirepixels/vulnverdict-site repository instead
+# private the site is published from the public OpenSecame/vulnverdict-site repository instead
 # (site/publish.sh copies site/ there). Once this repository is public: Settings > Pages > Source
 # "GitHub Actions", then run this workflow and add the push trigger below so every site change deploys:
 #
@@ -10,7 +10,7 @@
 #     paths: ["site/**", ".github/workflows/site.yml"]
 #
 # The site is plain HTML with relative links, so it works under the project path
-# (https://ayrshirepixels.github.io/VulnVerdict/) and, later, under its own domain unchanged.
+# (https://opensecame.github.io/VulnVerdict/) and, later, under its own domain unchanged.
 name: Publish site
 
 on:

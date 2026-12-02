@@ -7,7 +7,7 @@ Fifteen minutes: run one command or import one OVA, sign in, paste read-only cre
 Requirements: a Linux VM with Docker Engine and the Compose plugin. 2 vCPU, 4 GB RAM, 40 GB disk is plenty for 250 assets.
 
 ```bash
-curl -fsSL https://github.com/ayrshirepixels/VulnVerdict/releases/latest/download/vulnverdict-compose.tar.gz | tar -xz
+curl -fsSL https://github.com/OpenSecame/VulnVerdict/releases/latest/download/vulnverdict-compose.tar.gz | tar -xz
 cd vulnverdict
 cp .env.example .env        # set DB_PASSWORD and VV_HOSTNAME
 docker compose up -d
@@ -32,7 +32,7 @@ For a customer who wants a single `docker run` and nothing to compose, the all-i
 ```bash
 docker run -d --name vulnverdict --restart unless-stopped \
   -p 443:443 -p 80:80 -v vulnverdict:/data -e VV_HOSTNAME=vulnverdict.internal \
-  ghcr.io/ayrshirepixels/vulnverdict:allinone
+  ghcr.io/opensecame/vulnverdict:allinone
 ```
 
 The setup token for the first page is in the container log: `docker logs vulnverdict 2>&1 | grep -i "setup token"`.
@@ -43,7 +43,7 @@ Build it with `docker build -f Dockerfile.allinone -t vulnverdict:allinone .`. O
 
 A ready-built Ubuntu 24.04 LTS VM with Docker and the stack inside. 2 vCPU, 4 GB RAM, 40 GB disk, BIOS boot, DHCP on its first network card.
 
-Download `vulnverdict-<version>.ova` and its `.sha256` from the [latest release](https://github.com/ayrshirepixels/VulnVerdict/releases/latest).
+Download `vulnverdict-<version>.ova` and its `.sha256` from the [latest release](https://github.com/OpenSecame/VulnVerdict/releases/latest).
 
 - **VMware (ESXi, Workstation) or VirtualBox:** import the OVA.
 - **Proxmox:** `qm importovf <vmid> vulnverdict-<version>.ovf <storage>` after unpacking the OVA with `tar -xf`.
@@ -95,12 +95,16 @@ Updates are opt-in. In the Compose folder, or `/opt/vulnverdict` on the applianc
 
 With the dump it keeps a copy of the encryption keys (`backups/pre-update-<time>.keys.tar`), which a rollback puts back: a newer console may rewrite the key files (`VV_KEY_SECRET` does) in a form an older one cannot read. It also brings this folder up to date: it takes the new release's `update.sh`, `rollback.sh` and `restore.sh` from the new image, and its `docker-compose.yml` and `Caddyfile` too where the copies here are the ones the running version shipped. A file you have edited is left alone, the new one is written beside it as `docker-compose.yml.new` or `Caddyfile.new` to merge by hand, and a replaced file is kept as `<name>.before-<time>`.
 
+### The image home moved (December 2026)
+
+VulnVerdict moved to the [OpenSecame](https://github.com/OpenSecame) organisation, and its images with it: from 1.2.7 they are published to `ghcr.io/opensecame/vulnverdict`, and for a while longer also to the old `ghcr.io/ayrshirepixels/vulnverdict`. You do not need to do anything. The update that brings you 1.2.7 still comes from the old home; from the next one, `update.sh` pulls from the new home and writes it into `.env`, falling back to the old one for that run if the new one does not answer. If you run the single all-in-one container, change `ayrshirepixels` to `opensecame` in your `docker run` command when you next recreate it. If you set `VV_IMAGE_BASE` yourself, it is left as it is.
+
 ### Updating from 1.1.x
 
 The `update.sh` that 1.1.x shipped changes images only, never `docker-compose.yml`, so the settings added in 1.2 (the backup folder `VV_BACKUP_DIR`, `VV_KEY_SECRET`) would be ignored and `restore.sh` would be missing; the console says so in a banner. Take this release's files first, then update with the new script. In the Compose folder, or `/opt/vulnverdict` on the appliance (with `sudo`):
 
 ```bash
-curl -fsSL https://github.com/ayrshirepixels/VulnVerdict/releases/latest/download/vulnverdict-compose.tar.gz | tar -xz --strip-components=1 vulnverdict/docker-compose.yml vulnverdict/update.sh vulnverdict/rollback.sh vulnverdict/restore.sh vulnverdict/.env.example
+curl -fsSL https://github.com/OpenSecame/VulnVerdict/releases/latest/download/vulnverdict-compose.tar.gz | tar -xz --strip-components=1 vulnverdict/docker-compose.yml vulnverdict/update.sh vulnverdict/rollback.sh vulnverdict/restore.sh vulnverdict/.env.example
 ./update.sh
 ```
 
@@ -133,7 +137,7 @@ It runs `./update.sh`, so an automatic update gets the same protection as one by
 - **An install from before 1.2.4:** its `update.sh` does not fetch `auto-update.sh`, and the timer is only set up on a new appliance. After updating to 1.2.4, take the script from the release and add the cron line above (on the appliance too, as root):
 
   ```
-  curl -fsSL https://github.com/ayrshirepixels/VulnVerdict/releases/latest/download/vulnverdict-compose.tar.gz | tar -xz --strip-components=1 vulnverdict/auto-update.sh
+  curl -fsSL https://github.com/OpenSecame/VulnVerdict/releases/latest/download/vulnverdict-compose.tar.gz | tar -xz --strip-components=1 vulnverdict/auto-update.sh
   ```
 - **All-in-one container:** not covered. Updating would need the container to control Docker, which it is deliberately never given; pull the new `:allinone` image when the banner says so.
 

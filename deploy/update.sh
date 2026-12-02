@@ -46,7 +46,18 @@ if [ -f .env ]; then
   set +a
 fi
 TAG="${TAG_ARG:-${VV_CHANNEL:-latest}}"
-IMAGE_BASE="${VV_IMAGE_BASE:-ghcr.io/ayrshirepixels/vulnverdict}"
+IMAGE_BASE="${VV_IMAGE_BASE:-ghcr.io/opensecame/vulnverdict}"
+# The images moved from ghcr.io/ayrshirepixels/vulnverdict to ghcr.io/opensecame/vulnverdict in December 2026, when
+# the project joined the OpenSecame organisation; for a while every release goes to both. Use the new home when it
+# answers and fall back to the old one when it does not, so no install breaks over the move. .env and the rollback
+# state then record whichever was used.
+OLD_IMAGE_BASE=ghcr.io/ayrshirepixels/vulnverdict
+if [ -z "${VV_IMAGE_BASE:-}" ] && [ "$PULL" = 1 ] && [ "$DRY_RUN" = 0 ]; then
+  if ! docker pull -q "${IMAGE_BASE}:${TAG}" >/dev/null 2>&1 && docker pull -q "${OLD_IMAGE_BASE}:${TAG}" >/dev/null 2>&1; then
+    echo "${IMAGE_BASE} did not answer; using ${OLD_IMAGE_BASE} this time."
+    IMAGE_BASE="$OLD_IMAGE_BASE"
+  fi
+fi
 NEW="${IMAGE_BASE}:${TAG}"
 TIMEOUT="${VV_UPDATE_TIMEOUT:-180}"
 STATE=.rollback-state
@@ -118,6 +129,7 @@ write_state() {
     echo "STATUS='$1'"
     echo "STARTED='$STARTED'"
     echo "NEW_IMAGE='$NEW'"
+    echo "IMAGE_BASE_USED='$IMAGE_BASE'"
     echo "PREV_WEB_REF='$PREV_WEB_REF'"
     echo "PREV_WEB_ID='$PREV_WEB_ID'"
     echo "PREV_DB_REF='$PREV_DB_REF'"

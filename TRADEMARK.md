@@ -1,6 +1,6 @@
 # Trademark policy
 
-The software in this repository is free under the GNU Affero General Public License v3.0. The **VulnVerdict** name, the **VULNVERDICT** wordmark, the shield-and-scales logo and the tagline "Cut the noise. Know your risk." are trademarks of Ayrshire Pixels and are **not** licensed under the AGPL.
+The software in this repository is free under the GNU Affero General Public License v3.0. The **VulnVerdict** name, the **VULNVERDICT** wordmark, the shield-and-scales logo and the tagline "Cut the noise. Know your risk." are trademarks of OpenSecame and are **not** licensed under the AGPL.
 
 You may:
 
@@ -12,6 +12,6 @@ You may not:
 
 - Ship a modified or competing product under the VulnVerdict name or logo, or one confusingly similar to them.
 - Offer VulnVerdict as a hosted or managed service under the name without a written agreement.
-- Use the name or logo in a way that suggests endorsement by Ayrshire Pixels.
+- Use the name or logo in a way that suggests endorsement by OpenSecame.
 
-If you fork and change the software, please rename it. Questions: hello@ayrshirepixels.co.uk.
+If you fork and change the software, please rename it. Questions: hello@opensecame.com.

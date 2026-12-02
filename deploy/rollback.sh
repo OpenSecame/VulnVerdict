@@ -40,7 +40,7 @@ if [ -f .env ]; then
   . ./.env
   set +a
 fi
-IMAGE_BASE="${VV_IMAGE_BASE:-ghcr.io/ayrshirepixels/vulnverdict}"
+IMAGE_BASE="${VV_IMAGE_BASE:-ghcr.io/opensecame/vulnverdict}"
 TIMEOUT="${VV_UPDATE_TIMEOUT:-180}"
 STATE=.rollback-state
 
@@ -108,6 +108,11 @@ NEW_IMAGE=""
 if [ -f "$STATE" ]; then
   # shellcheck source=/dev/null
   . "./$STATE"
+  # the rollback tags were made under whichever image home update.sh used (the images moved in December 2026)
+  # (state from an older update.sh has no IMAGE_BASE_USED; its NEW_IMAGE, such as ghcr.io/ayrshirepixels/vulnverdict:1.2.7,
+  # names the same home)
+  if [ -n "${IMAGE_BASE_USED:-}" ]; then IMAGE_BASE="$IMAGE_BASE_USED"
+  elif [ -n "${NEW_IMAGE:-}" ] && [ -z "${VV_IMAGE_BASE:-}" ]; then IMAGE_BASE="${NEW_IMAGE%:*}"; fi
   WEB_TARGET="$(target_for "$PREV_WEB_REF" "$PREV_WEB_ID" "${IMAGE_BASE}:rollback")"
   DB_TARGET="$(target_for "$PREV_DB_REF" "$PREV_DB_ID" "${IMAGE_BASE}:rollback-db")"
   PROXY_TARGET="$(target_for "$PREV_PROXY_REF" "$PREV_PROXY_ID" "${IMAGE_BASE}:rollback-proxy")"

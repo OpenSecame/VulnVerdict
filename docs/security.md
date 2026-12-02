@@ -73,4 +73,4 @@ Image updates are opt-in with a changelog. `deploy/update.sh` moves the database
 
 ## Reporting a vulnerability in VulnVerdict
 
-Email security@ayrshirepixels.co.uk. We will acknowledge within two working days.
+Email security@opensecame.com. We will acknowledge within two working days.

@@ -27,7 +27,7 @@ case "${VV_AUTO_UPDATE:-off}" in
   *) [ "$DRY_RUN" = 1 ] && echo "VV_AUTO_UPDATE is not 'patch' in .env: nothing to do."; exit 0 ;;
 esac
 
-RELEASES="${VV_RELEASES_URL:-https://api.github.com/repos/ayrshirepixels/VulnVerdict/releases/latest}"
+RELEASES="${VV_RELEASES_URL:-https://api.github.com/repos/OpenSecame/VulnVerdict/releases/latest}"
 
 # the version the running console reports, and the latest release's
 current="$(docker compose exec -T web printenv VV_VERSION 2>/dev/null | tr -d '[:space:]' || true)"

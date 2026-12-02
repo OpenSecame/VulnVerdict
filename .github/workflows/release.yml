@@ -3,10 +3,10 @@
 #   git tag -a v1.0.0 -m "1.0.0" && git push origin v1.0.0
 #
 # Images (linux/amd64), on the GitHub container registry:
-#   ghcr.io/ayrshirepixels/vulnverdict:1.0.0            web + worker image for Docker Compose (also :latest)
-#   ghcr.io/ayrshirepixels/vulnverdict:1.0.0-allinone   Postgres + app + TLS proxy in one container (also :allinone)
-#   ghcr.io/ayrshirepixels/vulnverdict:1.0.0-db         the Compose stack's Postgres, without gosu (also :db)
-#   ghcr.io/ayrshirepixels/vulnverdict:1.0.0-proxy      the Compose stack's Caddy, built with the current Go (also :proxy)
+#   ghcr.io/opensecame/vulnverdict:1.0.0            web + worker image for Docker Compose (also :latest)
+#   ghcr.io/opensecame/vulnverdict:1.0.0-allinone   Postgres + app + TLS proxy in one container (also :allinone)
+#   ghcr.io/opensecame/vulnverdict:1.0.0-db         the Compose stack's Postgres, without gosu (also :db)
+#   ghcr.io/opensecame/vulnverdict:1.0.0-proxy      the Compose stack's Caddy, built with the current Go (also :proxy)
 #
 # Every image is scanned by Trivy before anything is pushed: a fixable critical or high vulnerability, or a secret
 # baked into an image, stops the release.
@@ -32,7 +32,7 @@ permissions:
   packages: write
 
 env:
-  IMAGE: ghcr.io/ayrshirepixels/vulnverdict
+  IMAGE: ghcr.io/opensecame/vulnverdict
   # Trivy 0.74.0, pinned by digest
   TRIVY: aquasec/trivy:0.74.0@sha256:62b1e65e8869bc4b4c6aa4fa2b21595256c7c2f6018a9d9ad61caf87187c1969
 
@@ -143,6 +143,28 @@ jobs:
           push db "$v-db";             push db db
           push proxy "$v-proxy";       push proxy proxy
 
+      # The images lived at ghcr.io/ayrshirepixels/vulnverdict until the project moved to the OpenSecame organisation
+      # (December 2026). Installs from before then pull from there until their next update.sh moves them over, so
+      # every release also goes to the old home, with a write:packages token from its owner (GHCR_LEGACY_TOKEN).
+      # Remove this step, and the secret, once the old home has been given a few months.
+      - name: Push the images to the old home too
+        env:
+          LEGACY_TOKEN: ${{ secrets.GHCR_LEGACY_TOKEN }}
+        run: |
+          if [ -z "$LEGACY_TOKEN" ]; then
+            echo "::error::GHCR_LEGACY_TOKEN is not set: installs still on ghcr.io/ayrshirepixels/vulnverdict would not get this release."
+            exit 1
+          fi
+          echo "$LEGACY_TOKEN" | docker login ghcr.io -u ayrshirepixels --password-stdin
+          v="${{ steps.v.outputs.version }}"
+          old=ghcr.io/ayrshirepixels/vulnverdict
+          push() { docker tag "vv-release/$1" "$old:$2" && docker push "$old:$2"; }
+          push web "$v";               push web latest
+          push allinone "$v-allinone"; push allinone allinone
+          push db "$v-db";             push db db
+          push proxy "$v-proxy";       push proxy proxy
+          docker logout ghcr.io
+
       - name: Compose bundle
         if: github.event_name == 'push'
         run: bash deploy/make-compose-bundle.sh "${{ steps.v.outputs.version }}" dist
@@ -161,13 +183,15 @@ jobs:
             ```
             docker run -d --name vulnverdict --restart unless-stopped \
               -p 443:443 -p 80:80 -v vulnverdict:/data -e VV_HOSTNAME=vulnverdict.internal \
-              ghcr.io/ayrshirepixels/vulnverdict:${{ steps.v.outputs.version }}-allinone
+              ghcr.io/opensecame/vulnverdict:${{ steps.v.outputs.version }}-allinone
             ```
             Docker Compose (`vulnverdict-compose.tar.gz` below holds the compose file and `.env.example` set to this release):
             ```
-            curl -fsSL https://github.com/ayrshirepixels/VulnVerdict/releases/download/v${{ steps.v.outputs.version }}/vulnverdict-compose.tar.gz | tar -xz
+            curl -fsSL https://github.com/OpenSecame/VulnVerdict/releases/download/v${{ steps.v.outputs.version }}/vulnverdict-compose.tar.gz | tar -xz
             cd vulnverdict && cp .env.example .env   # set DB_PASSWORD and VV_HOSTNAME
             docker compose up -d
             ```
 
             Appliance (OVA for VMware, VirtualBox and Proxmox; Hyper-V after a one-line conversion): see the assets below and `docs/install.md`.
+
+            VulnVerdict is now part of [OpenSecame](https://www.opensecame.com/). Images are published to `ghcr.io/opensecame/vulnverdict`, and for the time being also to the old `ghcr.io/ayrshirepixels/vulnverdict`; an install moves to the new home by itself on its next `./update.sh`.

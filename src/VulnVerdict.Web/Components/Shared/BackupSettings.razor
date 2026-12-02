@@ -4,7 +4,7 @@
 @* Backups card on the Settings page. Saves on its own buttons: these values are not part of the Settings form above. *@
 <div class="card">
     <h2>Backups</h2>
-    <p class="muted" style="margin-top:0">Every night the worker writes the database and the data-protection keys to the <code>backups</code> folder in the data volume, checks the result and removes the oldest. A backup and its keys together open every stored credential, so keep that folder somewhere only administrators can read, and off this machine (<a href="https://github.com/ayrshirepixels/VulnVerdict/blob/main/docs/backup.md" target="_blank" rel="noopener noreferrer">how, and how to restore</a>).</p>
+    <p class="muted" style="margin-top:0">Every night the worker writes the database and the data-protection keys to the <code>backups</code> folder in the data volume, checks the result and removes the oldest. A backup and its keys together open every stored credential, so keep that folder somewhere only administrators can read, and off this machine (<a href="https://github.com/OpenSecame/VulnVerdict/blob/main/docs/backup.md" target="_blank" rel="noopener noreferrer">how, and how to restore</a>).</p>
     @if (_notice is not null) { <div class="alert alert-ok">@_notice</div> }
     @if (_error is not null) { <div class="alert alert-error">@_error</div> }
     @if (_o is null) { <p class="muted">Loading...</p> }

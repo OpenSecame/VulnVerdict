@@ -54,7 +54,7 @@ public sealed class HealthNotices
 
     /// <summary>The generation of deploy/docker-compose.yml this console expects; the file passes it as VV_DEPLOY_FILES.</summary>
     public const int DeployFilesVersion = 2;
-    public const string UpdatingDocs = "https://github.com/ayrshirepixels/VulnVerdict/blob/main/docs/install.md#updating-from-11x";
+    public const string UpdatingDocs = "https://github.com/OpenSecame/VulnVerdict/blob/main/docs/install.md#updating-from-11x";
 
     /// <summary>
     /// A Compose or appliance install (Role web or worker) still running under an older docker-compose.yml: update.sh

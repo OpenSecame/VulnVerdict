@@ -36,8 +36,8 @@ Anything else: open an issue with the console version (Licence and updates page)
 
 ## Support
 
-Issues here are answered on a best-effort basis by the maintainers and the community. VulnVerdict is offered free and without warranty. For anything that does not fit an issue, or to get involved beyond one, email hello@ayrshirepixels.co.uk.
+Issues here are answered on a best-effort basis by the maintainers and the community. VulnVerdict is offered free and without warranty. For anything that does not fit an issue, or to get involved beyond one, email hello@opensecame.com.
 
 ## Licence
 
-VulnVerdict is licensed under the GNU Affero General Public License v3.0 (`LICENSE`). By contributing you agree that your contribution is licensed the same way. The VulnVerdict name and logo are trademarks of Ayrshire Pixels and are not covered by the software licence; see `TRADEMARK.md`.
+VulnVerdict is licensed under the GNU Affero General Public License v3.0 (`LICENSE`). By contributing you agree that your contribution is licensed the same way. The VulnVerdict name and logo are trademarks of OpenSecame and are not covered by the software licence; see `TRADEMARK.md`.

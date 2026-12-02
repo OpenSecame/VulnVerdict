@@ -3,7 +3,7 @@
 #
 #   docker run -d --name vulnverdict --restart unless-stopped \
 #     -p 443:443 -p 80:80 -v vulnverdict:/data -e VV_HOSTNAME=vulnverdict.internal \
-#     ghcr.io/ayrshirepixels/vulnverdict:allinone
+#     ghcr.io/opensecame/vulnverdict:allinone
 #
 # Environment:
 #   VV_HOSTNAME   hostname for the certificate (default: localhost). A public name gets Let's Encrypt when VV_TLS=public.

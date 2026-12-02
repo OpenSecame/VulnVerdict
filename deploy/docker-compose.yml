@@ -3,7 +3,7 @@
 services:
   db:
     # Postgres 16 without gosu, running as postgres (deploy/images/db.Dockerfile); postgres:16-alpine also works
-    image: ${VV_DB_IMAGE:-ghcr.io/ayrshirepixels/vulnverdict:db}
+    image: ${VV_DB_IMAGE:-ghcr.io/opensecame/vulnverdict:db}
     restart: unless-stopped
     environment:
       POSTGRES_DB: vulnverdict
@@ -62,7 +62,7 @@ services:
 
   proxy:
     # Caddy built with the current Go release (deploy/images/proxy.Dockerfile); caddy:2-alpine also works
-    image: ${VV_PROXY_IMAGE:-ghcr.io/ayrshirepixels/vulnverdict:proxy}
+    image: ${VV_PROXY_IMAGE:-ghcr.io/opensecame/vulnverdict:proxy}
     restart: unless-stopped
     depends_on:
       - web

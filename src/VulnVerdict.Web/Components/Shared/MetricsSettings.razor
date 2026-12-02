@@ -3,7 +3,7 @@
 @* Metrics card on the Settings page. Saves on its own buttons: these values are not part of the Settings form above. *@
 <div class="card">
     <h2>Metrics (Prometheus)</h2>
-    <p class="muted" style="margin-top:0"><code>GET /metrics</code> reports verdict counts, overdue items, feed and connector health, mail, backups and the licence in the Prometheus text format, for your own monitoring. Off until you turn it on, and never open: a scraper sends the metrics token as <code>Authorization: Bearer TOKEN</code>, or comes from an address you list. No asset names, hostnames or addresses are in it (<a href="https://github.com/ayrshirepixels/VulnVerdict/blob/main/docs/metrics.md" target="_blank" rel="noopener noreferrer">what is, with a sample scrape configuration</a>).</p>
+    <p class="muted" style="margin-top:0"><code>GET /metrics</code> reports verdict counts, overdue items, feed and connector health, mail, backups and the licence in the Prometheus text format, for your own monitoring. Off until you turn it on, and never open: a scraper sends the metrics token as <code>Authorization: Bearer TOKEN</code>, or comes from an address you list. No asset names, hostnames or addresses are in it (<a href="https://github.com/OpenSecame/VulnVerdict/blob/main/docs/metrics.md" target="_blank" rel="noopener noreferrer">what is, with a sample scrape configuration</a>).</p>
     @if (_notice is not null) { <div class="alert alert-ok">@_notice</div> }
     @if (_error is not null) { <div class="alert alert-error">@_error</div> }
     @if (_newToken is not null) { <div class="alert alert-ok">Copy this token now; it is not shown again.<br /><code style="user-select:all;word-break:break-all">@_newToken</code></div> }

@@ -2,7 +2,7 @@
 
 Cut the noise. Know your risk.
 
-Verdicts are advisory: read the [advisory notice](docs/disclaimer.md). Free and open source under the [AGPL-3.0](LICENSE). Run the whole product on your own VM with no asset cap and no registration. It is offered free and without warranty; if you want to help, see [CONTRIBUTING.md](CONTRIBUTING.md) or email hello@ayrshirepixels.co.uk. The VulnVerdict name and logo are trademarks: see [TRADEMARK.md](TRADEMARK.md).
+Verdicts are advisory: read the [advisory notice](docs/disclaimer.md). Free and open source under the [AGPL-3.0](LICENSE). Run the whole product on your own VM with no asset cap and no registration. It is offered free and without warranty; if you want to help, see [CONTRIBUTING.md](CONTRIBUTING.md) or email hello@opensecame.com. The VulnVerdict name and logo are trademarks: see [TRADEMARK.md](TRADEMARK.md).
 
 An on-premises vulnerability triage console for organisations with one IT person and no security team. It pulls the public vulnerability feeds, matches them against what you actually run, works out how an attacker would have to reach each one in your estate, and emails a short verdict in plain words: **Fix today**, **Fix this week**, **Next patch cycle**, or ignore. It is a prioritisation layer, not a scanner and not a patch tool.
 
@@ -34,7 +34,7 @@ This repository holds the whole console: the feeds, watchlist, decision table an
 Requirements: a Linux VM with Docker (2 vCPU, 4 GB RAM, 40 GB disk is plenty).
 
 ```bash
-curl -fsSL https://github.com/ayrshirepixels/VulnVerdict/releases/latest/download/vulnverdict-compose.tar.gz | tar -xz
+curl -fsSL https://github.com/OpenSecame/VulnVerdict/releases/latest/download/vulnverdict-compose.tar.gz | tar -xz
 cd vulnverdict
 cp .env.example .env        # set DB_PASSWORD and VV_HOSTNAME
 docker compose up -d

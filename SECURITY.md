@@ -4,7 +4,7 @@ VulnVerdict holds a map of its users' weakest points. We treat reports about it 
 
 ## Reporting a vulnerability
 
-Email **security@ayrshirepixels.co.uk** with the version (Licence and updates page or image tag), steps to reproduce, and the impact as you understand it. Please do not open a public issue for anything exploitable. We acknowledge within two working days, keep you informed, and credit you in the release notes if you wish.
+Email **security@opensecame.com** with the version (Licence and updates page or image tag), steps to reproduce, and the impact as you understand it. Please do not open a public issue for anything exploitable. We acknowledge within two working days, keep you informed, and credit you in the release notes if you wish.
 
 ## Scope
 

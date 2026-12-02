@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Publishes site/ to GitHub Pages through the public ayrshirepixels/vulnverdict-site repository.
+# Publishes site/ to GitHub Pages through the public OpenSecame/vulnverdict-site repository.
 #
 # The product repository is private and the Free plan has no Pages for private repositories, so the
 # site is mirrored to a public repository that holds nothing but these files. This repository stays
@@ -7,7 +7,7 @@
 #   ./site/publish.sh            mirror and push
 #   ./site/publish.sh --dry-run  show what would change
 set -euo pipefail
-MIRROR="ayrshirepixels/vulnverdict-site"
+MIRROR="OpenSecame/vulnverdict-site"
 here="$(cd "$(dirname "$0")" && pwd)"
 work="$(mktemp -d)"
 trap 'rm -rf "$work"' EXIT
@@ -25,6 +25,6 @@ if [ "${1:-}" = "--dry-run" ]; then git status --short; exit 0; fi
 if [ -z "$(git status --porcelain)" ]; then echo "site is up to date"; exit 0; fi
 git add -A
 src="$(git -C "$here/.." rev-parse --short HEAD 2>/dev/null || echo unknown)"
-git -c user.name="Ayrshire Pixels" -c user.email="hello@ayrshirepixels.co.uk" commit -q -m "Site as of VulnVerdict $src"
+git -c user.name="OpenSecame" -c user.email="hello@opensecame.com" commit -q -m "Site as of VulnVerdict $src"
 git push -q origin HEAD
-echo "published: https://ayrshirepixels.github.io/vulnverdict-site/"
+echo "published: https://opensecame.github.io/vulnverdict-site/"

@@ -11,7 +11,7 @@ namespace VulnVerdict.Core.Services;
 /// </summary>
 public sealed class UpdateCheckService
 {
-    public const string ReleasesUrl = "https://api.github.com/repos/ayrshirepixels/VulnVerdict/releases/latest";
+    public const string ReleasesUrl = "https://api.github.com/repos/OpenSecame/VulnVerdict/releases/latest";
     public static readonly TimeSpan Interval = TimeSpan.FromHours(24);
     /// <summary>A failed automatic update stays on screen this long, a successful one is mentioned in the digest this long.</summary>
     public static readonly TimeSpan AutoUpdateShownFor = TimeSpan.FromDays(7);
@@ -91,7 +91,7 @@ public sealed class UpdateCheckService
         if (r is null || r.Result == "ok" || utcNow - r.At > AutoUpdateShownFor) return null;
         var what = r.Result == "rolled-back" ? "did not come up and was rolled back to " + r.From : "could not run";
         return new HealthNotices.Notice(true, "The automatic update from " + r.From + " to " + r.To + " on " + r.At.ToString("d MMM HH:mm", CultureInfo.InvariantCulture) + " UTC " + what
-            + (string.IsNullOrWhiteSpace(r.Message) ? "." : ": " + r.Message.TrimEnd('.') + ".") + " Run ./update.sh by hand to see why.", "https://github.com/ayrshirepixels/VulnVerdict/blob/main/docs/install.md#automatic-patch-updates");
+            + (string.IsNullOrWhiteSpace(r.Message) ? "." : ": " + r.Message.TrimEnd('.') + ".") + " Run ./update.sh by hand to see why.", "https://github.com/OpenSecame/VulnVerdict/blob/main/docs/install.md#automatic-patch-updates");
     }
 
     /// <summary>One line for the digest: an automatic update in the last week, either way.</summary>

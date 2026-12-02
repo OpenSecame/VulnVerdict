@@ -12,7 +12,7 @@ namespace VulnVerdict.Core.Services;
 /// </summary>
 public static partial class IssueLinks
 {
-    public const string Repository = "https://github.com/ayrshirepixels/VulnVerdict";
+    public const string Repository = "https://github.com/OpenSecame/VulnVerdict";
     /// <summary>Browsers and GitHub cope with long links, but a form stays readable when the evidence is kept short.</summary>
     public const int MaxEvidenceChars = 3000;
 

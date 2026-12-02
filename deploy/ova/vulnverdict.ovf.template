@@ -25,9 +25,9 @@
     <ProductSection>
       <Info>Product</Info>
       <Product>VulnVerdict appliance</Product>
-      <Vendor>Ayrshire Pixels</Vendor>
+      <Vendor>OpenSecame</Vendor>
       <Version>@VERSION@</Version>
-      <ProductUrl>https://github.com/ayrshirepixels/VulnVerdict</ProductUrl>
+      <ProductUrl>https://github.com/OpenSecame/VulnVerdict</ProductUrl>
     </ProductSection>
     <OperatingSystemSection ovf:id="94" vmw:osType="ubuntu64Guest">
       <Info>The installed guest operating system</Info>
