@@ -6,9 +6,10 @@ set -euo pipefail
 VERSION="${1:?usage: save-image.sh <version>}"
 cd "$(dirname "$0")"
 root="$(cd ../.. && pwd)"
-docker build --build-arg VV_VERSION="${VERSION}" -t "vulnverdict:${VERSION}" "$root"
+# --pull --no-cache: always the newest base image and fresh apt/apk upgrades, never a cached layer from an older build
+docker build --pull --no-cache --build-arg VV_VERSION="${VERSION}" -t "vulnverdict:${VERSION}" "$root"
 rm -f images/*.tar.gz
-docker build -t "vulnverdict:${VERSION}-db" -f "$root/deploy/images/db.Dockerfile" "$root/deploy/images"
-docker build -t "vulnverdict:${VERSION}-proxy" -f "$root/deploy/images/proxy.Dockerfile" "$root/deploy/images"
+docker build --pull --no-cache -t "vulnverdict:${VERSION}-db" -f "$root/deploy/images/db.Dockerfile" "$root/deploy/images"
+docker build --pull --no-cache -t "vulnverdict:${VERSION}-proxy" -f "$root/deploy/images/proxy.Dockerfile" "$root/deploy/images"
 docker save "vulnverdict:${VERSION}" "vulnverdict:${VERSION}-db" "vulnverdict:${VERSION}-proxy" | gzip -1 > "images/vulnverdict-${VERSION}.tar.gz"
 ls -l "images/vulnverdict-${VERSION}.tar.gz"
